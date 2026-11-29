@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+.booking-calendar {
+  position: relative;
+  padding: $spacing;
+  background: $color-surface;
+  border-radius: $radius;
+
+  // Napis "Ładowanie terminów…" na środku kalendarza
+  &__loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    margin: 0;
+    padding: $spacing * 0.5 $spacing;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: $radius;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    color: $color-muted;
+  }
+
+  &--loading > :not(.booking-calendar__loading) {
+    opacity: 0.5;
+  }
+
+  // FullCalendar koloruje każde wydarzenie zmienną CSS --fc-classic-event,
+  // więc wystarczy nadpisać ją dla naszych klas.
+  .slot--free {
+    --fc-classic-event: #{$color-slot-free};
+    --fc-classic-event-contrast: #fff;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+
+  .slot--booked {
+    --fc-classic-event: #{$color-slot-booked};
+    --fc-classic-event-contrast: #fff;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: $spacing * 0.5;
+    font-size: 0.85rem;
+  }
+}

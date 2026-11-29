@@ -1,0 +1,47 @@
+@use 'variables' as *;
+
+.button {
+  padding: $spacing * 0.6 $spacing * 1.2;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $color-accent;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: $color-accent-dark;
+    }
+  }
+
+  &--danger {
+    background: $color-danger;
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: $color-danger-dark;
+    }
+  }
+
+  &--small {
+    padding: $spacing * 0.3 $spacing * 0.7;
+    font-size: 0.85rem;
+  }
+
+  &--secondary {
+    background: transparent;
+    border-color: $color-border;
+    color: $color-text;
+
+    &:hover {
+      background: $color-bg;
+    }
+  }
+}

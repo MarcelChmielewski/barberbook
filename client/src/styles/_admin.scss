@@ -1,0 +1,325 @@
+@use 'variables' as *;
+
+// ---------- Strona logowania ----------
+.login-page {
+  display: flex;
+  justify-content: center;
+  padding-top: $spacing * 4;
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing;
+    width: 100%;
+    max-width: 380px;
+    padding: $spacing * 2;
+    background: $color-surface;
+    border-radius: $radius;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.4rem;
+    color: $color-accent;
+  }
+
+  &__back {
+    color: $color-muted;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding-top: $spacing;
+  }
+}
+
+// ---------- Nagłówek panelu ----------
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing;
+  margin-bottom: $spacing;
+
+  &__link {
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+}
+
+// ---------- Filtry ----------
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $spacing * 0.75;
+  margin-bottom: $spacing;
+  padding: $spacing;
+  background: $color-surface;
+  border-radius: $radius;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing * 0.25;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    input,
+    select {
+      min-width: 150px;
+      padding: $spacing * 0.45;
+      border: 1px solid $color-border;
+      border-radius: $radius;
+      font: inherit;
+      font-weight: normal;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing * 0.5;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    &__field,
+    &__actions {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+// ---------- Tabela ----------
+.admin-list {
+  transition: opacity 0.2s;
+
+  &--loading {
+    opacity: 0.5;
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto; // na wąskim ekranie tabelę można przewijać w bok
+  background: $color-surface;
+  border-radius: $radius;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    padding: $spacing * 0.6;
+    border-bottom: 1px solid $color-border;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: $color-bg;
+    white-space: nowrap;
+  }
+
+  &__sort {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--active {
+      color: $color-accent-dark;
+    }
+  }
+
+  &__row--cancelled {
+    color: $color-muted;
+
+    td:first-child {
+      text-decoration: line-through;
+    }
+  }
+
+  &__note {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    white-space: nowrap;
+
+    .button + .button {
+      margin-left: $spacing * 0.4;
+    }
+  }
+
+  &__empty {
+    padding: $spacing * 2;
+    background: $color-surface;
+    border-radius: $radius;
+    text-align: center;
+    color: $color-muted;
+  }
+}
+
+// Wybór sortowania dla telefonu (bo nagłówki tabeli są tam ukryte) – na komputerze schowany.
+.admin-mobile-sort {
+  display: none;
+  align-items: center;
+  gap: $spacing * 0.5;
+  margin-bottom: $spacing * 0.75;
+  font-size: 0.9rem;
+
+  select {
+    flex: 1;
+    padding: $spacing * 0.4;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    font: inherit;
+  }
+}
+
+// Na telefonie tabela zamienia się w "karty": każdy wiersz to osobny prostokąt,
+// a nazwa kolumny pojawia się obok wartości (z atrybutu data-label w JSX).
+@media (max-width: $breakpoint-mobile) {
+  .table-wrapper {
+    overflow: visible;
+    background: none;
+  }
+
+  .table {
+    thead {
+      // Nagłówki ukrywamy wizualnie, ale zostawiamy dla czytników ekranu (i do sortowania niżej).
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: block;
+      margin-bottom: $spacing * 0.75;
+      padding: $spacing * 0.5 $spacing * 0.75;
+      background: $color-surface;
+      border-radius: $radius;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: $spacing * 0.5;
+      padding: $spacing * 0.35 0;
+      border-bottom: 1px solid $color-bg;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: $color-muted;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    &__note {
+      max-width: none;
+    }
+
+    .badge {
+      justify-self: start;
+    }
+
+    // Komórka z przyciskami: etykieta "Akcje" + dwa przyciski obok siebie
+    td.table__actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing * 0.5;
+      white-space: normal;
+
+      &::before {
+        flex: 0 0 6rem;
+      }
+
+      .button {
+        flex: 1;
+        margin-left: 0;
+      }
+    }
+  }
+
+  .admin-mobile-sort {
+    display: flex;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+
+    &__info {
+      order: -1;
+      flex: 1 1 100%;
+    }
+  }
+
+  .admin-header {
+    align-items: center;
+
+    .app__title {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+
+  &--confirmed {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--cancelled {
+    background: $color-error-bg;
+    color: $color-error-text;
+  }
+}
+
+// ---------- Stronicowanie ----------
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing;
+  margin-top: $spacing;
+
+  &__info {
+    color: $color-muted;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+}
+
+// ---------- Okno "Czy na pewno?" ----------
+.confirm-dialog {
+  &__body p {
+    margin: 0 0 $spacing * 0.75;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing * 0.5;
+    margin-top: $spacing;
+  }
+}

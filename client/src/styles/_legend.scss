@@ -1,0 +1,31 @@
+@use 'variables' as *;
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing * 0.5 $spacing * 1.5;
+  margin: 0 0 $spacing;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing * 0.5;
+  }
+
+  &__swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 3px;
+
+    &--free {
+      background: $color-slot-free;
+    }
+
+    &--booked {
+      background: $color-slot-booked;
+    }
+  }
+}

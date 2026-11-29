@@ -1,0 +1,30 @@
+// Wspólne zmienne: kolory, czcionki, odstępy. Zmieniasz tu – zmienia się w całej aplikacji.
+$color-bg: #f7f5f2;
+$color-surface: #ffffff;
+$color-text: #1f1f1f;
+$color-muted: #6b6b6b;
+$color-border: #dddddd;
+$color-accent: #b8860b;
+$color-accent-dark: #8f6808;
+
+// Kolory terminów w kalendarzu
+$color-slot-free: #2e7d32; // zielony – wolny
+$color-slot-booked: #9e9e9e; // szary – zajęty / niedostępny
+
+// Komunikaty
+$color-success-bg: #e8f5e9;
+$color-success-text: #1b5e20;
+$color-error-bg: #fdecea;
+$color-error-text: #b71c1c;
+$color-info-bg: #e8f0fe;
+$color-info-text: #1a3e8c;
+$color-danger: #c62828;
+$color-danger-dark: #8e1c1c;
+
+$font-main: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+$spacing: 1rem;
+$radius: 6px;
+
+// Szerokość ekranu, poniżej której traktujemy urządzenie jak telefon
+$breakpoint-mobile: 767px;

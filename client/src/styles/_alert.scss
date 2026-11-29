@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+// Komunikat po rezerwacji (zielony – sukces, czerwony – błąd)
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing;
+  margin-bottom: $spacing;
+  padding: $spacing * 0.75 $spacing;
+  border-radius: $radius;
+
+  &--success {
+    background: $color-success-bg;
+    color: $color-success-text;
+  }
+
+  &--error {
+    background: $color-error-bg;
+    color: $color-error-text;
+  }
+
+  &--info {
+    background: $color-info-bg;
+    color: $color-info-text;
+  }
+
+  &__close {
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}

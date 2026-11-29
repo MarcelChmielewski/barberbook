@@ -1,0 +1,23 @@
+# Zależności (instalowane przez npm, nie trzymamy ich w repozytorium)
+node_modules/
+
+# Pliki z hasłami i kluczami – NIGDY nie trafiają do repozytorium
+.env
+.env.*
+!.env.example
+
+# Zbudowana wersja front-endu
+client/dist/
+
+# Logi
+npm-debug.log*
+*.log
+
+# Raporty z testów
+coverage/
+
+# Pliki systemowe i edytorów
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
